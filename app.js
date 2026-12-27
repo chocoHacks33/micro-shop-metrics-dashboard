@@ -28,6 +28,11 @@ function summarizeOrders(orders) {
   };
 }
 
+function unitPrice(order) {
+  const { items, total } = order;
+  return items > 0 ? formatCurrency(total / items) : "—";
+}
+
 function renderOrders(orders = ORDERS) {
   const summary = summarizeOrders(orders);
   document.querySelector("#revenueMetric").textContent = formatCurrency(summary.revenue);
@@ -42,6 +47,7 @@ function renderOrders(orders = ORDERS) {
       <td>${order.customer}</td>
       <td>${order.channel}</td>
       <td>${order.items}</td>
+      <td>${unitPrice(order)}</td>
       <td>${formatCurrency(order.total)}</td>
     </tr>
   `).join("");
@@ -52,5 +58,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { ORDERS, formatCurrency, summarizeOrders };
+  module.exports = { unitPrice, ORDERS, formatCurrency, summarizeOrders };
 }
