@@ -28,8 +28,14 @@ function summarizeOrders(orders) {
   };
 }
 
+function basketSummary(orders) {
+  const units = orders.reduce((sum, order) => sum + order.items, 0);
+  return orders.length ? `${units} units · ${(units / orders.length).toFixed(1)} per order` : "No units sold";
+}
+
 function renderOrders(orders = ORDERS) {
   const summary = summarizeOrders(orders);
+  document.querySelector("#basket").textContent = basketSummary(orders);
   document.querySelector("#revenueMetric").textContent = formatCurrency(summary.revenue);
   document.querySelector("#ordersMetric").textContent = String(summary.count);
   document.querySelector("#averageMetric").textContent = formatCurrency(summary.average);
@@ -52,5 +58,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { ORDERS, formatCurrency, summarizeOrders };
+  module.exports = { basketSummary, ORDERS, formatCurrency, summarizeOrders };
 }
