@@ -28,8 +28,17 @@ function summarizeOrders(orders) {
   };
 }
 
+function medianSale(orders) {
+  if (!orders.length) return null;
+  const totals = orders.map(order => order.total).sort((a, b) => a - b);
+  const mid = Math.floor(totals.length / 2);
+  return totals.length % 2 ? totals[mid] : (totals[mid - 1] + totals[mid]) / 2;
+}
+
 function renderOrders(orders = ORDERS) {
   const summary = summarizeOrders(orders);
+  const median = medianSale(orders);
+  document.querySelector("#median").textContent = median === null ? "No median" : `Median ${formatCurrency(median)}`;
   document.querySelector("#revenueMetric").textContent = formatCurrency(summary.revenue);
   document.querySelector("#ordersMetric").textContent = String(summary.count);
   document.querySelector("#averageMetric").textContent = formatCurrency(summary.average);
@@ -52,5 +61,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { ORDERS, formatCurrency, summarizeOrders };
+  module.exports = { medianSale, ORDERS, formatCurrency, summarizeOrders };
 }
