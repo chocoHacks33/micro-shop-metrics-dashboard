@@ -28,8 +28,15 @@ function summarizeOrders(orders) {
   };
 }
 
+function orderPeriod(orders) {
+  const dates = orders.map(order => order.date).sort();
+  if (!dates.length) return "No orders recorded";
+  return dates[0] === dates.at(-1) ? dates[0] : dates[0] + " to " + dates.at(-1);
+}
+
 function renderOrders(orders = ORDERS) {
   const summary = summarizeOrders(orders);
+  document.querySelector("#period").textContent = orderPeriod(orders);
   document.querySelector("#revenueMetric").textContent = formatCurrency(summary.revenue);
   document.querySelector("#ordersMetric").textContent = String(summary.count);
   document.querySelector("#averageMetric").textContent = formatCurrency(summary.average);
@@ -52,5 +59,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { ORDERS, formatCurrency, summarizeOrders };
+  module.exports = { orderPeriod, ORDERS, formatCurrency, summarizeOrders };
 }
