@@ -28,8 +28,15 @@ function summarizeOrders(orders) {
   };
 }
 
+function repeatSales(orders) {
+  const sales = orders.filter(order => order.returning)
+    .reduce((sum, order) => sum + order.total, 0);
+  return formatCurrency(sales);
+}
+
 function renderOrders(orders = ORDERS) {
   const summary = summarizeOrders(orders);
+  document.querySelector("#repeat").textContent = `${repeatSales(orders)} in repeat sales`;
   document.querySelector("#revenueMetric").textContent = formatCurrency(summary.revenue);
   document.querySelector("#ordersMetric").textContent = String(summary.count);
   document.querySelector("#averageMetric").textContent = formatCurrency(summary.average);
@@ -52,5 +59,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { ORDERS, formatCurrency, summarizeOrders };
+  module.exports = { repeatSales, ORDERS, formatCurrency, summarizeOrders };
 }
